@@ -170,6 +170,7 @@
 #include "LyaSEDFamilyDecorator.hpp"
 #include "MRNDustMix.hpp"
 #include "MagneticFieldProbe.hpp"
+#include "Marks12SEDFamily.hpp"
 #include "MappingsSED.hpp"
 #include "MappingsSEDFamily.hpp"
 #include "MarastonSED.hpp"
@@ -405,6 +406,7 @@ SimulationItemRegistry::SimulationItemRegistry(string version, string format)
     ItemRegistry::add<CastelliKuruczSEDFamily>();
     ItemRegistry::add<BruzualCharlotSEDFamily>();
     ItemRegistry::add<MarastonSEDFamily>();
+    ItemRegistry::add<Marks12SEDFamily>();
     ItemRegistry::add<Starburst99SEDFamily>();
     ItemRegistry::add<FSPSSEDFamily>();
     ItemRegistry::add<BpassSEDFamily>();
