@@ -21,7 +21,9 @@
 
     The SED templates are parametrized on metallicity (4e-4 - 0.05), age (0.02 Myr - 100 Gyr),
     and the high-mass slope of the IMF (\f[\alpha  \f] = 0.5 - 2.6), and they scale with the initial
-    mass of the SSP.
+    mass of the SSP. The age axis of the table also has a node at zero age; because the age is
+    interpolated logarithmically, ages below the first nonzero node (0.02 Myr) are evaluated at
+    that node instead of producing an undefined (NaN) luminosity.
 
     When imported from a text column file, the parameters for this %SED family must appear in the
     following order in the specified default units (unless these units are overridden by column
@@ -84,6 +86,7 @@ public:
 
 private:
     StoredTable<4> _table;
+    double _minAge{0.};  // smallest nonzero age node of the table (yr)
 };
 
 ////////////////////////////////////////////////////////////////////
