@@ -56,7 +56,8 @@ class ProbePhotonPacketInterface;
     photon packets to be launched by source \f$s\f$, \f$L_s\f$ is the bolometric luminosity of
     source \f$s\f$, \f$w_s\f$ is the \em sourceWeight property value for source \f$s\f$,
     \f$\xi\f$ is the \em sourceBias property value of the source system, and the sums range over
-    all sources in the source system.
+    all sources in the source system. Sources with zero luminosity are given \f$w_s=0\f$, so that
+    no photon packets are launched from them.
 */
 class SourceSystem : public SimulationItem
 {

@@ -29,9 +29,10 @@ void SourceSystem::setupSelfAfter()
     if (!_L) return;
     _Lv /= _L;
 
-    // calculate the launch weight for each source, normalized to unity
+    // calculate the launch weight for each source, normalized to unity;
+    // sources without luminosity get no weight, because their photon packets would carry no luminosity
     Array wv(Ns);
-    for (int h = 0; h != Ns; ++h) wv[h] = _sources[h]->sourceWeight();
+    for (int h = 0; h != Ns; ++h) wv[h] = _Lv[h] > 0. ? _sources[h]->sourceWeight() : 0.;
     Array wLv = wv * _Lv;
     double xi = sourceBias();
     _Wv = (1 - xi) * wLv / wLv.sum() + xi * wv / wv.sum();

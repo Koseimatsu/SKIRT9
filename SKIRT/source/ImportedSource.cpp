@@ -107,11 +107,12 @@ void ImportedSource::setupSelfAfter()
         });
         ProcessManager::sumToAll(_Lv);
 
-        // save the bias and biased luminosity and normalize both vectors
+        // save the bias and biased luminosity and normalize both vectors;
+        // entities without luminosity get no bias weight, so that no photon packets are launched from them
         if (_snapshot->hasBias())
         {
             _bv.resize(M);
-            for (int m = 0; m != M; ++m) _bv[m] = _snapshot->bias(m);
+            for (int m = 0; m != M; ++m) _bv[m] = _Lv[m] > 0. ? _snapshot->bias(m) : 0.;
 
             _Lbv = _Lv * _bv;
             _Lbv /= _Lbv.sum();
@@ -234,11 +235,19 @@ void ImportedSource::prepareForLaunch(double sourceBias, size_t firstIndex, size
     int M = _snapshot->numEntities();
     if (!M) return;
 
-    // calculate the launch weight for each entity, normalized to unity
+    // calculate the launch weight for each entity, normalized to unity;
+    // the uniform part is distributed only over entities with nonzero luminosity, because photon packets
+    // launched from other entities carry no luminosity
     if (_snapshot->hasBias())
         _Wv = (1 - sourceBias) * _Lbv + sourceBias * _bv;
     else
-        _Wv = (1 - sourceBias) * _Lv + sourceBias / M;
+    {
+        Array wv(M);
+        for (int m = 0; m != M; ++m) wv[m] = _Lv[m] > 0. ? 1. : 0.;
+        double wvsum = wv.sum();
+        if (wvsum > 0.) wv /= wvsum;
+        _Wv = (1 - sourceBias) * _Lv + sourceBias * wv;
+    }
 
     // determine the first history index for each entity
     _Iv.resize(M + 1);

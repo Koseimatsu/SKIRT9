@@ -66,7 +66,12 @@ class Snapshot;
 
     where \f$L\f$ is the total luminosity for this source and \f$M\f$ is the total number of
     entities in this source. In all cases, the value of \f$\xi\f$ shifts between luminosity-weighted
-    (\f$\xi=0\f$) and entity-weighted (\f$\xi=1\f$) or any combination thereof. */
+    (\f$\xi=0\f$) and entity-weighted (\f$\xi=1\f$) or any combination thereof.
+
+    Entities with zero luminosity receive no photon packets: their bias weight is set to zero, and
+    without imported bias weights \f$M\f$ counts only the entities with nonzero luminosity. Such
+    entities are common in imported cell data where non-emitting cells are kept for the geometry;
+    photon packets launched from them would carry no luminosity. */
 class ImportedSource : public Source
 {
     ITEM_ABSTRACT(ImportedSource, Source, "a primary source imported from snapshot data")
